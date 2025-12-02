@@ -1,0 +1,7 @@
+#BlueJ class context
+comment0.target=SlowEffectActor
+comment1.params=factor\ duration
+comment1.target=SlowEffectActor(float,\ int)
+comment2.params=
+comment2.target=void\ act()
+numComments=3

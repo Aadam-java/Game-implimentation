@@ -1,18 +1,26 @@
-import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
+import greenfoot.*;
 
-/**
- * Write a description of class GoodItem here.
- * 
- * @author (your name) 
- * @version (a version number or a date)
- */
-public class GoodItem extends Actor
+public class GoodItem extends Item
 {
+    private int points = 1;
+    private boolean doubleActive = false;
+
+    public GoodItem()
+    {
+        baseSpeed = 2;
+    }
+
     public void act()
     {
-        setLocation(getX(), getY() + 3);
-
-        if (getY() > 399)
+        fall();
+        if (getY() > getWorld().getHeight() - 1)
             getWorld().removeObject(this);
+    }
+
+    public int getPoints() { return points; }
+
+    public boolean isDoubleActive() { 
+        // check if a DoubleEffectActor exists in world
+        return getWorld().getObjects(DoubleEffectActor.class).size() > 0;
     }
 }

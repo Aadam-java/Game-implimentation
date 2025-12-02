@@ -1,18 +1,16 @@
-import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
+import greenfoot.*;
 
-/**
- * Write a description of class BadItem here.
- * 
- * @author (your name) 
- * @version (a version number or a date)
- */
-public class BadItem extends Actor
+public class BadItem extends Item
 {
+    public BadItem()
+    {
+        baseSpeed = 3;
+    }
+
     public void act()
     {
-        setLocation(getX(), getY() + 4);
-
-        if (getY() > 399)
+        fall();
+        if (getY() > getWorld().getHeight() - 1)
             getWorld().removeObject(this);
     }
 }
