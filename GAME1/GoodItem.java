@@ -1,26 +1,23 @@
 import greenfoot.*;
 
-public class GoodItem extends Item
+public class GoodItem extends Actor
 {
-    private int points = 1;
-    private boolean doubleActive = false;
+    private int fallSpeed;
 
-    public GoodItem()
+    public GoodItem(int wave)
     {
-        baseSpeed = 2;
+        fallSpeed = 2 + wave; // increases each wave
     }
 
     public void act()
     {
-        fall();
-        if (getY() > getWorld().getHeight() - 1)
+        setLocation(getX(), getY() + fallSpeed);
+
+        // Remove when the bottom of the image touches the bottom of the world
+        if (getY() >= getWorld().getHeight() - getImage().getHeight() / 2)
+        {
             getWorld().removeObject(this);
-    }
-
-    public int getPoints() { return points; }
-
-    public boolean isDoubleActive() { 
-        // check if a DoubleEffectActor exists in world
-        return getWorld().getObjects(DoubleEffectActor.class).size() > 0;
+            return;
+        }
     }
 }

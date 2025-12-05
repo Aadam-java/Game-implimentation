@@ -2,28 +2,24 @@ import greenfoot.*;
 
 public class PowerUp extends Actor
 {
-    private enum Type { SLOW, DOUBLE }
-    private Type type;
+    private int fallSpeed;
 
-    public PowerUp()
+    public PowerUp(int wave)
     {
-        // random type
-        if (Greenfoot.getRandomNumber(2) == 0) type = Type.SLOW;
-        else type = Type.DOUBLE;
-        // slightly slower fall so player can catch
+        fallSpeed = 3 + wave;
     }
 
     public void act()
     {
-        setLocation(getX(), getY() + 2);
-        if (getY() > getWorld().getHeight() - 1) getWorld().removeObject(this);
-    }
+        setLocation(getX(), getY() + fallSpeed);
 
-    public void applyToPlayer(Player p)
-    {
-        if (type == Type.SLOW)
-            p.applySlow(0.5f, 400); // slow by factor for duration (frames)
-        else
-            p.applyDoublePoints(400); // duration in frames
+        // Remove when the bottom of the image touches the bottom of the world
+        if (getY() >= getWorld().getHeight() - getImage().getHeight() / 2)
+        {
+            
+
+            getWorld().removeObject(this);
+            return;
+        }
     }
 }

@@ -1,9 +1,7 @@
 #BlueJ class context
 comment0.target=PowerUp
-comment1.params=
-comment1.target=PowerUp()
+comment1.params=wave
+comment1.target=PowerUp(int)
 comment2.params=
 comment2.target=void\ act()
-comment3.params=p
-comment3.target=void\ applyToPlayer(Player)
-numComments=4
+numComments=3

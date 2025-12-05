@@ -1,76 +1,82 @@
-import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
 import greenfoot.*;
 
 public class Player extends Actor
 {
-    private int speed = 5;
-    private int widthPadding = 30;
+    private int speed = 6;
 
     public void act()
     {
-        if (Greenfoot.isKeyDown("left")) setLocation(Math.max(widthPadding, getX() - speed), getY());
-        if (Greenfoot.isKeyDown("right")) setLocation(Math.min(getWorld().getWidth() - widthPadding, getX() + speed), getY());
-
-        if (Greenfoot.isKeyDown("p")) 
-        {
-            ((GameWorld)getWorld()).togglePause();
-            Greenfoot.delay(10); // simple de-bounce
-        }
-
-        if (Greenfoot.isKeyDown("r"))
-        {
-            ((GameWorld)getWorld()).restart();
-            Greenfoot.delay(10);
-        }
-
-        checkCatchGood();
-        checkHitBad();
-        checkPickPowerUp();
+        movePlayer();
+        checkCatch();
+        checkHit();
+        checkPowerUp();
     }
 
-    private void checkCatchGood()
+    private void movePlayer()
     {
-        GoodItem good = (GoodItem) getOneIntersectingObject(GoodItem.class);
-        if (good != null)
+        int x = getX();
+        int y = getY();
+
+        if (Greenfoot.isKeyDown("left"))
         {
-            GameWorld gw = (GameWorld)getWorld();
-            int points = good.getPoints();
-            if (good.isDoubleActive()) points *= 2;
-            gw.addScore(points);
-            gw.removeObject(good);
+            x -= speed;
         }
+        if (Greenfoot.isKeyDown("right"))
+        {
+            x += speed;
+        }
+
+        // keep inside the world
+        World world = getWorld();
+        if (world != null)
+        {
+            int minX = 40;
+            int maxX = world.getWidth() - 40;
+            if (x < minX) x = minX;
+            if (x > maxX) x = maxX;
+        }
+
+        setLocation(x, y);
     }
 
-    private void checkHitBad()
+    private void checkCatch()
+    {
+    GoodItem good = (GoodItem) getOneIntersectingObject(GoodItem.class);
+    if (good != null)
+    {
+        GameWorld gw = (GameWorld) getWorld();
+
+        // DOUBLE POINTS logic
+        if (gw.isDoublePoints())
+            gw.addScore(20);   // double score
+        else
+            gw.addScore(10);   // normal score
+
+        gw.removeObject(good);
+    }
+    }
+
+    private void checkHit()
     {
         BadItem bad = (BadItem) getOneIntersectingObject(BadItem.class);
         if (bad != null)
         {
-            GameWorld gw = (GameWorld)getWorld();
+            Greenfoot.playSound("bomb.mp3");
+            GameWorld gw = (GameWorld) getWorld();
             gw.loseHealth(1);
             gw.removeObject(bad);
         }
     }
-
-    private void checkPickPowerUp()
+    
+    private void checkPowerUp()
     {
-        PowerUp p = (PowerUp) getOneIntersectingObject(PowerUp.class);
-        if (p != null)
-        {
-            p.applyToPlayer(this);
-            getWorld().removeObject(p);
-        }
+    PowerUp p = (PowerUp) getOneIntersectingObject(PowerUp.class);
+    if (p != null)
+    {
+        Greenfoot.playSound("powerup.wav");
+        GameWorld gw = (GameWorld) getWorld();
+        gw.activateDoublePoints();
+        getWorld().removeObject(p);
     }
-
-    // helpers for power-ups
-    public void applySlow(float factor, int duration)
-    {
-        // set fall speed modifier on world temporarily via an actor that handles timing
-        getWorld().addObject(new SlowEffectActor(factor, duration), getX(), getY());
-    }
-
-    public void applyDoublePoints(int duration)
-    {
-        getWorld().addObject(new DoubleEffectActor(duration), getX(), getY());
     }
 }
